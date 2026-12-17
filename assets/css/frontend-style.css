@@ -1,0 +1,377 @@
+.cod-opc-card-wrapper {
+	background: #ffffff;
+	border: 1px solid #e6eef2;
+	border-radius: 16px;
+	padding: 24px 22px;
+	margin: 24px 0;
+	box-shadow: 0 4px 20px rgba(15, 35, 50, 0.04);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	color: #16323c;
+	max-width: 650px;
+}
+
+.cod-opc-heading {
+	font-size: 18px;
+	font-weight: 700;
+	color: #16323c;
+	margin: 0 0 18px 0;
+	line-height: 1.4;
+}
+
+.cod-opc-fields {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-bottom: 22px;
+}
+
+.cod-opc-field-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.cod-opc-icon-circle {
+	width: 44px;
+	height: 44px;
+	min-width: 44px;
+	border-radius: 50%;
+	background-color: #f4f6f8;
+	color: #243b46;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.cod-opc-input {
+	flex: 1;
+	height: 46px;
+	border: 1px solid #d5e3eb;
+	border-radius: 999px;
+	padding: 0 20px;
+	font-size: 14px;
+	color: #16323c;
+	background-color: #ffffff;
+	outline: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	margin: 0;
+}
+
+.cod-opc-input::placeholder {
+	color: #b0b9bf;
+}
+
+.cod-opc-input:focus {
+	border-color: #bfa82e;
+	box-shadow: 0 0 0 3px rgba(191, 168, 46, 0.12);
+}
+
+/* Offers Section Header */
+.cod-opc-offers-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.cod-opc-basket-icon {
+	color: #16323c;
+	display: flex;
+	align-items: center;
+}
+
+.cod-opc-offers-title {
+	font-size: 16px;
+	font-weight: 700;
+	color: #16323c;
+	white-space: nowrap;
+}
+
+.cod-opc-header-line {
+	flex: 1;
+	height: 1px;
+	background-color: #e4edf2;
+	margin-left: 12px;
+}
+
+/* Offers Cards */
+.cod-opc-offers-list {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	margin-bottom: 20px;
+}
+
+.cod-opc-offer-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border: 1.5px solid #d5e3eb;
+	border-radius: 10px;
+	padding: 16px 18px;
+	cursor: pointer;
+	background: #ffffff;
+	transition: border-color 0.2s ease, background-color 0.2s ease;
+	margin: 0;
+}
+
+.cod-opc-offer-item:hover {
+	border-color: #bfa82e;
+}
+
+.cod-opc-offer-item.is-selected {
+	border: 2px solid #bfa82e;
+	background-color: #fffef9;
+}
+
+/* Popular Badge */
+.cod-opc-badge {
+	position: absolute;
+	top: -11px;
+	right: 14px;
+	background-color: #bfa82e;
+	color: #ffffff;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	padding: 3px 12px;
+	border-radius: 3px;
+	line-height: 1.3;
+	box-shadow: 0 2px 6px rgba(191, 168, 46, 0.25);
+}
+
+.cod-opc-badge::before,
+.cod-opc-badge::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	border-style: solid;
+}
+
+.cod-opc-badge::before {
+	left: -5px;
+	border-width: 0 0 10px 5px;
+	border-color: transparent transparent #8e7b1c transparent;
+}
+
+.cod-opc-badge::after {
+	right: -5px;
+	border-width: 10px 0 0 5px;
+	border-color: transparent transparent transparent #8e7b1c;
+}
+
+.cod-opc-offer-left {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-right: 10px;
+}
+
+.cod-opc-offer-left input[type="radio"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.cod-opc-radio-custom {
+	width: 22px;
+	height: 22px;
+	min-width: 22px;
+	border-radius: 50%;
+	border: 1.5px solid #cbd7df;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: #ffffff;
+	transition: border-color 0.2s ease;
+}
+
+.cod-opc-offer-item.is-selected .cod-opc-radio-custom {
+	border-color: #bfa82e;
+}
+
+.cod-opc-offer-item.is-selected .cod-opc-radio-custom::after {
+	content: "";
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background-color: #bfa82e;
+}
+
+.cod-opc-offer-label {
+	font-size: 15px;
+	font-weight: 500;
+	color: #16323c;
+}
+
+.cod-opc-offer-right {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.cod-opc-sale-price {
+	font-size: 16px;
+	font-weight: 700;
+	color: #2c3e47;
+	line-height: 1.25;
+}
+
+.cod-opc-old-price {
+	font-size: 13px;
+	color: #8c98a0;
+	text-decoration: line-through;
+	line-height: 1.25;
+	margin-top: 2px;
+}
+
+/* Coupon Box */
+.cod-opc-coupon-box {
+	flex-wrap: wrap;
+	margin-bottom: 16px;
+}
+
+.cod-opc-coupon-btn {
+	height: 46px;
+	padding: 0 22px;
+	border: none;
+	border-radius: 999px;
+	background-color: #16323c;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 0.2s ease;
+}
+
+.cod-opc-coupon-btn:hover {
+	background-color: #243b46;
+}
+
+.cod-opc-coupon-feedback {
+	width: 100%;
+	font-size: 12.5px;
+	color: #16323c;
+	padding-left: 6px;
+}
+
+/* Order Summary Box */
+.cod-opc-summary-box {
+	background-color: #fafbfc;
+	border: 1px solid #e6eef2;
+	border-radius: 12px;
+	padding: 4px 16px;
+	margin-bottom: 18px;
+}
+
+.cod-opc-summary-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 0;
+	border-bottom: 1px solid #eef2f5;
+	font-size: 14px;
+}
+
+.cod-opc-summary-row:last-child {
+	border-bottom: none;
+}
+
+.cod-opc-summary-label {
+	color: #6b7280;
+	font-weight: 500;
+}
+
+.cod-opc-summary-val {
+	color: #16323c;
+	font-weight: 700;
+}
+
+.cod-opc-summary-total-row .cod-opc-summary-label,
+.cod-opc-summary-total-row .cod-opc-summary-val {
+	color: #4f46e5;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+/* Submit Button */
+.cod-opc-submit-btn {
+	width: 100%;
+	background-color: #bfa82e;
+	color: #ffffff;
+	border: none;
+	border-radius: 999px;
+	padding: 16px 24px;
+	font-size: 16px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.1s ease;
+	text-align: center;
+	line-height: 1.3;
+}
+
+.cod-opc-submit-btn:hover {
+	background-color: #ab9525;
+}
+
+.cod-opc-submit-btn:active {
+	transform: scale(0.99);
+}
+
+.cod-opc-submit-btn:disabled {
+	opacity: 0.7;
+	cursor: not-allowed;
+}
+
+/* WhatsApp Button */
+.cod-opc-whatsapp-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	margin-top: 10px;
+	padding: 14px 20px;
+	border-radius: 999px;
+	background-color: #25d366;
+	color: #ffffff;
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+
+.cod-opc-whatsapp-btn:hover {
+	background-color: #1ebe5d;
+	color: #ffffff;
+}
+
+/* Error / Notice Box */
+.cod-opc-message {
+	background-color: #fff2f2;
+	border: 1px solid #f5c2c2;
+	color: #b42318;
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-size: 13.5px;
+	margin-bottom: 14px;
+}
+
+@media (max-width: 480px) {
+	.cod-opc-card-wrapper {
+		padding: 18px 14px;
+	}
+	.cod-opc-offer-item {
+		padding: 14px 12px;
+	}
+	.cod-opc-offer-label {
+		font-size: 14px;
+	}
+	.cod-opc-sale-price {
+		font-size: 15px;
+	}
+}
