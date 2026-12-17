@@ -151,6 +151,10 @@ class COD_OPC_Admin_Panel {
 					'sheetSaveError'    => __( 'Could not save Google Sheet settings.', 'cod-one-page' ),
 					'copiedScript'      => __( 'Script copied!', 'cod-one-page' ),
 					'copyScript'        => __( 'Copy Script', 'cod-one-page' ),
+					'loadingSheets'     => __( 'Loading sheets...', 'cod-one-page' ),
+					'sheetsLoaded'      => __( 'Sheets loaded.', 'cod-one-page' ),
+					'sheetsLoadError'   => __( 'Could not load sheets. Check Webhook URL and Spreadsheet ID.', 'cod-one-page' ),
+					'defaultSheetOpt'   => __( 'Default / Active Sheet', 'cod-one-page' ),
 				),
 			)
 		);
@@ -395,11 +399,18 @@ class COD_OPC_Admin_Panel {
 
 	protected function render_sheet_integration_section() {
 		$sheet_obj   = class_exists( 'COD_OPC_Sheet_Integration' ) ? new COD_OPC_Sheet_Integration() : null;
-		$settings    = $sheet_obj ? $sheet_obj->get_settings() : array( 'enabled' => false, 'webhook_url' => '' );
+		$settings    = $sheet_obj ? $sheet_obj->get_settings() : array(
+			'enabled'        => false,
+			'webhook_url'    => '',
+			'spreadsheet_id' => '',
+			'sheet_name'     => '',
+		);
 		$script_code = $sheet_obj ? $sheet_obj->get_apps_script_code() : '';
 
-		$enabled     = ! empty( $settings['enabled'] );
-		$webhook_url = isset( $settings['webhook_url'] ) ? $settings['webhook_url'] : '';
+		$enabled        = ! empty( $settings['enabled'] );
+		$webhook_url    = isset( $settings['webhook_url'] ) ? $settings['webhook_url'] : '';
+		$spreadsheet_id = isset( $settings['spreadsheet_id'] ) ? $settings['spreadsheet_id'] : '';
+		$sheet_name     = isset( $settings['sheet_name'] ) ? $settings['sheet_name'] : '';
 		?>
 		<div class="cod-sh-wrap" id="cod-sheet-integration-app">
 			<div class="cod-sh-toggle-row">
@@ -427,6 +438,38 @@ class COD_OPC_Admin_Panel {
 					placeholder="https://script.google.com/macros/s/.../exec"
 					value="<?php echo esc_attr( $webhook_url ); ?>"
 				>
+			</div>
+
+			<div class="cod-sh-field">
+				<label class="cod-sh-label" for="cod-sh-spreadsheet-id"><?php esc_html_e( 'Spreadsheet ID', 'cod-one-page' ); ?></label>
+				<input
+					type="text"
+					id="cod-sh-spreadsheet-id"
+					class="cod-sh-input"
+					placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
+					value="<?php echo esc_attr( $spreadsheet_id ); ?>"
+				>
+			</div>
+
+			<div class="cod-sh-field">
+				<label class="cod-sh-label" for="cod-sh-sheet-name"><?php esc_html_e( 'Sheet Name', 'cod-one-page' ); ?></label>
+				<div class="cod-sh-select-row">
+					<select
+						id="cod-sh-sheet-name"
+						class="cod-sh-input"
+						data-selected="<?php echo esc_attr( $sheet_name ); ?>"
+					>
+						<option value=""><?php esc_html_e( 'Default / Active Sheet', 'cod-one-page' ); ?></option>
+						<?php if ( '' !== $sheet_name ) : ?>
+							<option value="<?php echo esc_attr( $sheet_name ); ?>" selected>
+								<?php echo esc_html( $sheet_name ); ?>
+							</option>
+						<?php endif; ?>
+					</select>
+					<button type="button" class="button" id="cod-sh-refresh-sheets">
+						<?php esc_html_e( 'Load Sheets', 'cod-one-page' ); ?>
+					</button>
+				</div>
 			</div>
 
 			<div class="cod-sh-setup-box">
